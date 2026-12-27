@@ -193,12 +193,18 @@ texmath.blockRuleNames  = ['math_block','math_block_eqno'];
 texmath.$_pre = (str,outerSpace,beg) => {
     const prv = beg > 0 ? str[beg-1].charCodeAt(0) : false;
     return outerSpace ? !prv || prv === 0x20           // space  (avoiding regex's for performance reasons)
+                             || prv === 0x0a           // '\n'
+                             || prv === 0x0d           // '\r'
+                             || prv === 0x09           // '\t'
                       : !prv || prv !== 0x5c           // no backslash,
                              && (prv < 0x30 || prv > 0x39); // no decimal digit .. before opening '$'
 }
 texmath.$_post = (str,outerSpace,end) => {
     const nxt = str[end+1] && str[end+1].charCodeAt(0);
     return outerSpace ? !nxt || nxt === 0x20           // space  (avoiding regex's for performance reasons)
+                             || nxt === 0x0a           // '\n'
+                             || nxt === 0x0d           // '\r'
+                             || nxt === 0x09           // '\t'
                              || nxt === 0x2e           // '.'
                              || nxt === 0x2c           // ','
                              || nxt === 0x3b           // ';'
